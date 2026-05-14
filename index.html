@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Hatchery Co. LLC — Waterford Township, MI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg:         #0b0e09;
+      --surface:    #131910;
+      --elevated:   #1b2416;
+      --amber:      #c17e28;
+      --gold:       #e6a832;
+      --gold-lt:    #f0c060;
+      --sage:       #6b8c5a;
+      --sage-dk:    #3e5230;
+      --parchment:  #e0cfaa;
+      --cream:      #f2e8d0;
+      --wine:       #7a2d3a;
+      --text:       #cfc4a0;
+      --text-dim:   #8a9070;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Karla', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ── NAV ── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 1.5rem 2.5rem;
+      transition: background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
+      border-bottom: 1px solid transparent;
+    }
+    #nav.scrolled {
+      background: rgba(11, 14, 9, 0.90);
+      backdrop-filter: blur(14px);
+      border-color: rgba(193, 126, 40, 0.12);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .nav-logo:hover { color: var(--gold-lt); }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--amber);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--parchment); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 8rem 2rem 5rem;
+      text-align: center;
+    }
+
+    /* Ambient glow */
+    .hero-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 900px; height: 650px;
+      background: radial-gradient(ellipse at center,
+        rgba(193, 126, 40, 0.16) 0%,
+        rgba(107, 140, 90, 0.07) 42%,
+        transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Rotating decorative rings */
+    .hero-ring {
+      position: absolute;
+      top: 50%; left: 50%;
+      border-radius: 50%;
+      border: 1px solid rgba(193, 126, 40, 0.09);
+      animation: ring-spin 70s linear infinite;
+      pointer-events: none;
+    }
+    .hero-ring-a { width: 560px; height: 560px; margin: -280px 0 0 -280px; }
+    .hero-ring-b { width: 780px; height: 780px; margin: -390px 0 0 -390px; animation-duration: 100s; animation-direction: reverse; border-color: rgba(107,140,90,0.06); }
+    .hero-ring-c { width: 1050px; height: 1050px; margin: -525px 0 0 -525px; animation-duration: 140s; border-color: rgba(193,126,40,0.04); }
+    @keyframes ring-spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fade-up 0.8s cubic-bezier(0.22,1,0.36,1) 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3.8rem, 11vw, 9.5rem);
+      font-weight: 700;
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      opacity: 0;
+      animation: fade-up 0.9s cubic-bezier(0.22,1,0.36,1) 0.45s forwards;
+    }
+    .hero-title-co {
+      display: block;
+      font-size: 0.55em;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      margin-top: 0.15em;
+    }
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      font-weight: 300;
+      color: var(--text-dim);
+      max-width: 560px;
+      margin: 2.2rem auto 0;
+      line-height: 1.65;
+      opacity: 0;
+      animation: fade-up 1s cubic-bezier(0.22,1,0.36,1) 0.6s forwards;
+    }
+    .hero-loc {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-top: 2.5rem;
+      opacity: 0;
+      animation: fade-up 1s cubic-bezier(0.22,1,0.36,1) 0.75s forwards;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      margin-top: 3rem;
+      opacity: 0;
+      animation: fade-up 1s cubic-bezier(0.22,1,0.36,1) 0.9s forwards;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fade-in 1s ease 1.4s forwards;
+    }
+    .hero-scroll span {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .scroll-bar {
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(to bottom, var(--amber), transparent);
+      animation: scroll-breathe 2.2s ease-in-out infinite;
+    }
+    @keyframes scroll-breathe {
+      0%, 100% { opacity: 0.35; }
+      50%       { opacity: 1; }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-block;
+      font-family: 'Karla', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #0b0e09;
+      background: var(--gold);
+      padding: 0.9rem 2.2rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.18s cubic-bezier(0.22,1,0.36,1), box-shadow 0.2s ease;
+      box-shadow: 0 4px 22px rgba(193,126,40,0.38), 0 1px 4px rgba(193,126,40,0.22);
+    }
+    .btn-primary:hover {
+      background: var(--gold-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(193,126,40,0.48), 0 2px 8px rgba(193,126,40,0.3);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-outline {
+      display: inline-block;
+      font-family: 'Karla', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--gold);
+      background: transparent;
+      padding: 0.9rem 2.2rem;
+      border: 1px solid rgba(193,126,40,0.38);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.18s cubic-bezier(0.22,1,0.36,1), background 0.2s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: rgba(230,168,50,0.06);
+      transform: translateY(-2px);
+    }
+    .btn-outline:active { transform: translateY(0); }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1200px; margin: 0 auto; }
+    section { padding: 7rem 2.5rem; }
+
+    .divider {
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(193,126,40,0.25), transparent);
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.2rem;
+    }
+    .section-eyebrow::after {
+      content: '';
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, rgba(193,126,40,0.5), transparent);
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 1.6rem;
+    }
+    .about-heading em { font-style: italic; color: var(--gold); }
+    .about-body { font-size: 0.97rem; line-height: 1.85; color: var(--text); margin-bottom: 1.2rem; }
+
+    .badge-18 {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: rgba(122,45,58,0.18);
+      border: 1px solid rgba(122,45,58,0.45);
+      padding: 0.55rem 1.1rem;
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      color: #e8839a;
+      margin-top: 0.6rem;
+    }
+
+    .mi-card {
+      background: var(--elevated);
+      border: 1px solid rgba(193,126,40,0.18);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .mi-card::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: -1px; right: -1px; bottom: -1px;
+      background: linear-gradient(135deg, rgba(193,126,40,0.12), transparent 55%);
+      pointer-events: none;
+    }
+    .mi-card-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.9rem;
+    }
+    .mi-card-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 300;
+      line-height: 1.35;
+      color: var(--cream);
+      margin-bottom: 1.8rem;
+    }
+    .mi-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .mi-feature:last-child { border-bottom: none; }
+    .mi-dot { color: var(--sage); font-size: 0.6rem; flex-shrink: 0; }
+
+    /* ── PRODUCTS ── */
+    .products-section { padding-bottom: 0; }
+    .products-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+    .products-sub { font-size: 0.9rem; color: var(--text-dim); margin-bottom: 3rem; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(193,126,40,0.1);
+    }
+    .p-card {
+      background: var(--surface);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s ease;
+    }
+    .p-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(193,126,40,0.09), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .p-card:hover { background: var(--elevated); }
+    .p-card:hover::before { opacity: 1; }
+    .p-icon {
+      font-size: 2rem;
+      margin-bottom: 1.1rem;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+    }
+    .p-card:hover .p-icon { transform: scale(1.2) rotate(-6deg); }
+    .p-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 0.45rem;
+    }
+    .p-desc { font-size: 0.8rem; color: var(--text-dim); line-height: 1.65; }
+
+    /* ── EVENTS ── */
+    .events-section { background: var(--surface); position: relative; overflow: hidden; }
+    .events-section::before {
+      content: '';
+      position: absolute;
+      top: -150px; right: -200px;
+      width: 650px; height: 650px;
+      background: radial-gradient(ellipse, rgba(107,140,90,0.065) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .events-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .event-card {
+      background: var(--elevated);
+      border: 1px solid rgba(193,126,40,0.13);
+      padding: 2.8rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.22,1,0.36,1);
+    }
+    .event-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--amber), var(--sage));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+    }
+    .event-card:hover { border-color: rgba(193,126,40,0.35); transform: translateY(-4px); }
+    .event-card:hover::after { transform: scaleX(1); }
+    .event-date {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.9rem;
+    }
+    .event-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 500;
+      color: var(--cream);
+      line-height: 1.15;
+      margin-bottom: 0.8rem;
+    }
+    .event-interest { font-size: 0.8rem; color: var(--text-dim); margin-bottom: 1.8rem; }
+    .event-link {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--sage);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s ease, gap 0.25s ease;
+    }
+    .event-link:hover { color: var(--gold); gap: 0.8rem; }
+
+    /* ── REVIEWS ── */
+    .reviews-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+    .rating-row { display: flex; gap: 1.2rem; margin-bottom: 3rem; flex-wrap: wrap; }
+    .rating-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: var(--surface);
+      border: 1px solid rgba(193,126,40,0.18);
+      padding: 0.5rem 1.2rem;
+    }
+    .stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.06em; }
+    .rating-label { font-size: 0.75rem; color: var(--text-dim); }
+    .rating-label strong { color: var(--cream); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(193,126,40,0.08);
+    }
+    .review-card { background: var(--surface); padding: 2.2rem; }
+    .review-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.12rem;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.75;
+      margin-bottom: 1.2rem;
+    }
+    .review-author {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    /* ── FIND US ── */
+    .find-us-section { background: var(--surface); }
+    .find-us-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5rem;
+      align-items: start;
+    }
+    .find-us-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 2.5rem;
+    }
+    .info-row { display: flex; gap: 1.2rem; margin-bottom: 2rem; align-items: flex-start; }
+    .info-icon { color: var(--amber); flex-shrink: 0; margin-top: 2px; }
+    .info-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.3rem;
+    }
+    .info-value { color: var(--cream); font-size: 0.97rem; line-height: 1.55; }
+    .info-value a { color: var(--cream); text-decoration: none; transition: color 0.2s ease; }
+    .info-value a:hover { color: var(--gold); }
+
+    .hours-open { color: var(--sage); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; }
+
+    .map-frame {
+      background: var(--elevated);
+      border: 1px solid rgba(193,126,40,0.14);
+      aspect-ratio: 4/3.2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 65% 38%, rgba(107,140,90,0.09) 0%, transparent 55%),
+        radial-gradient(ellipse at 28% 68%, rgba(193,126,40,0.07) 0%, transparent 50%);
+    }
+    .map-pin-icon {
+      font-size: 2.8rem;
+      animation: pin-float 3.2s ease-in-out infinite;
+      position: relative;
+    }
+    @keyframes pin-float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-9px); }
+    }
+    .map-address { font-size: 0.78rem; color: var(--text-dim); letter-spacing: 0.06em; text-align: center; position: relative; line-height: 1.6; }
+
+    .social-row { display: flex; gap: 0.8rem; margin-top: 2.2rem; flex-wrap: wrap; }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-dim);
+      padding: 0.6rem 1.2rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .social-btn:hover { color: var(--gold); border-color: rgba(193,126,40,0.32); background: rgba(193,126,40,0.04); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(193,126,40,0.1);
+      padding: 3rem 2.5rem;
+      text-align: center;
+    }
+    .footer-logo { font-family: 'Cinzel', serif; font-size: 0.88rem; letter-spacing: 0.2em; color: var(--amber); margin-bottom: 0.5rem; }
+    .footer-sub { font-size: 0.72rem; color: var(--text-dim); }
+    .footer-copy { font-size: 0.65rem; color: var(--text-dim); opacity: 0.45; margin-top: 0.8rem; }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      .about-grid, .find-us-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .events-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      section { padding: 5rem 1.5rem; }
+    }
+    @media (max-width: 500px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">The Hatchery Co.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#find-us">Find Us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-ring hero-ring-a"></div>
+  <div class="hero-ring hero-ring-b"></div>
+  <div class="hero-ring hero-ring-c"></div>
+
+  <p class="hero-eyebrow">Waterford Township, Michigan</p>
+  <h1 class="hero-title">
+    The Hatchery
+    <span class="hero-title-co">Co. LLC</span>
+  </h1>
+  <p class="hero-tagline">
+    "It's like if Etsy and Spirit Halloween had a weird baby<br>and raised it inside a farmers market."
+  </p>
+  <p class="hero-loc">2300 Dixie Hwy &middot; Waterford Twp, MI 48329</p>
+  <div class="hero-ctas">
+    <a href="#shop" class="btn-primary">Explore the Shop</a>
+    <a href="#find-us" class="btn-outline">Get Directions</a>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="section-eyebrow">Who We Are</p>
+        <h2 class="about-heading">
+          Handmade. Local.<br><em>A little weird.</em>
+        </h2>
+        <p class="about-body">
+          The Hatchery Co. is your destination for handcrafted, curated, and genuinely unexpected finds in Michigan. We're a proudly independent gift shop stocked with Michigan-made products, artisan foods and snacks, handmade jewelry, bath and body essentials, home decor, all-natural dog treats, and vintage treasures.
+        </p>
+        <p class="about-body">
+          Our atmosphere is cozy, our selection is eclectic, and every single visit feels like a treasure hunt — because it is. Stop in and see what's new.
+        </p>
+        <div class="badge-18">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="flex-shrink:0">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          </svg>
+          18+ Store &mdash; We carry items with mature content &amp; nudity
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:0.15s">
+        <div class="mi-card">
+          <p class="mi-card-label">Michigan Proud</p>
+          <p class="mi-card-headline">Handcrafted goods, artisan foods &amp; one-of-a-kind finds from the great state of Michigan.</p>
+          <div class="mi-feature"><span class="mi-dot">&#9670;</span> Michigan Made &amp; Crafted Products</div>
+          <div class="mi-feature"><span class="mi-dot">&#9670;</span> Small Business, Big Selection</div>
+          <div class="mi-feature"><span class="mi-dot">&#9670;</span> Seasonal &amp; Ever-Changing Inventory</div>
+          <div class="mi-feature"><span class="mi-dot">&#9670;</span> Genuinely Cozy Atmosphere</div>
+          <div class="mi-feature"><span class="mi-dot">&#9670;</span> All Natural Dog Treats</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SHOP -->
+<section id="shop" class="products-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-eyebrow">What We Carry</p>
+      <h2 class="products-heading">Something for almost everyone.</h2>
+      <p class="products-sub">(Almost. Definitely not kids, though.)</p>
+    </div>
+  </div>
+</section>
+<div style="padding: 0 2.5rem 7rem;">
+  <div class="container">
+    <div class="products-grid reveal">
+      <div class="p-card">
+        <span class="p-icon">🧶</span>
+        <p class="p-name">Handmade Items</p>
+        <p class="p-desc">Artisan crafts and one-of-a-kind creations you won't find anywhere else.</p>
+      </div>
+      <div class="p-card">
+        <span class="p-icon">💎</span>
+        <p class="p-name">Jewelry</p>
+        <p class="p-desc">Handcrafted pieces ranging from delicate to dramatic. Something for every aesthetic.</p>
+      </div>
+      <div class="p-card">
+        <span class="p-icon">🏡</span>
+        <p class="p-name">Home Decor</p>
+        <p class="p-desc">Vintage and new pieces to add real character to any space.</p>
+      </div>
+      <div class="p-card">
+        <span class="p-icon">🍁</span>
+        <p class="p-name">Michigan Food &amp; Snacks</p>
+        <p class="p-desc">Locally crafted treats and specialty foods from Michigan makers.</p>
+      </div>
+      <div class="p-card">
+        <span class="p-icon">🛁</span>
+        <p class="p-name">Bath &amp; Body</p>
+        <p class="p-desc">All-natural soaps, scrubs, and self-care products made with care.</p>
+      </div>
+      <div class="p-card">
+        <span class="p-icon">🐾</span>
+        <p class="p-name">Dog Treats</p>
+        <p class="p-desc">All-natural treats for your fur baby — because they deserve good things too.</p>
+      </div>
+      <div class="p-card">
+        <span class="p-icon">✨</span>
+        <p class="p-name">Vintage &amp; New</p>
+        <p class="p-desc">A curated mix of vintage finds and new arrivals. The best of both worlds.</p>
+      </div>
+      <div class="p-card">
+        <span class="p-icon">🎁</span>
+        <p class="p-name">Gifts</p>
+        <p class="p-desc">Actually good gifts for the weird, wonderful people in your life.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EVENTS -->
+<section id="events" class="events-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-eyebrow">Upcoming Events</p>
+      <h2 class="products-heading">Come hang with us.</h2>
+    </div>
+    <div class="events-grid">
+      <div class="event-card reveal" style="transition-delay:0.05s">
+        <p class="event-date">Saturday, May 30 &middot; 12:00 PM</p>
+        <h3 class="event-title">Dirty Sips Soda!</h3>
+        <p class="event-interest">50 people interested &middot; Facebook Event</p>
+        <a href="https://www.facebook.com/profile.php?id=61566459716282" class="event-link" target="_blank" rel="noopener">
+          View on Facebook <span>&#8594;</span>
+        </a>
+      </div>
+      <div class="event-card reveal" style="transition-delay:0.12s">
+        <p class="event-date">Saturday, June 6 &middot; 12:00 PM</p>
+        <h3 class="event-title">Digs of Waterford — Grand Opening</h3>
+        <p class="event-interest">150 people interested &middot; Facebook Event</p>
+        <a href="https://www.facebook.com/profile.php?id=61566459716282" class="event-link" target="_blank" rel="noopener">
+          View on Facebook <span>&#8594;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-eyebrow">What People Say</p>
+      <h2 class="reviews-heading">Don't take our word for it.</h2>
+      <div class="rating-row">
+        <div class="rating-pill">
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="rating-label"><strong>4.8</strong> &nbsp;Google Reviews</span>
+        </div>
+        <div class="rating-pill">
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="rating-label"><strong>4.9 / 5</strong> &nbsp;Facebook &middot; 27 votes</span>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal" style="transition-delay:0.05s">
+        <p class="review-quote">"Awesome place to find different gifts and great service."</p>
+        <p class="review-author">Renee Vanwagoner</p>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.12s">
+        <p class="review-quote">"Tons of seasonal decor, handmade gifts, candles, jewelry, clothes and more."</p>
+        <p class="review-author">Shaina Wheeler</p>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.2s">
+        <p class="review-quote">"The location isn't in a shopping area so that threw me off and I almost passed it."</p>
+        <p class="review-author">Clare J</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FIND US -->
+<section id="find-us" class="find-us-section">
+  <div class="container">
+    <div class="find-us-grid">
+      <div class="reveal">
+        <p class="section-eyebrow">Find Us</p>
+        <h2 class="find-us-heading">Come see us<br>in Waterford.</h2>
+
+        <div class="info-row">
+          <svg class="info-icon" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+          </svg>
+          <div>
+            <p class="info-label">Address</p>
+            <p class="info-value">2300 Dixie Hwy<br>Waterford Township, MI 48329</p>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <svg class="info-icon" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z"/>
+          </svg>
+          <div>
+            <p class="info-label">Phone</p>
+            <p class="info-value"><a href="tel:+12486729892">(248) 672-9892</a></p>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <svg class="info-icon" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <div>
+            <p class="info-label">Hours</p>
+            <p class="info-value">
+              <span class="hours-open">&#x25CF; Open Now</span><br>
+              Closes 6:00 PM
+            </p>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a href="https://www.instagram.com" class="social-btn" target="_blank" rel="noopener">
+            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            Instagram
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61566459716282" class="social-btn" target="_blank" rel="noopener">
+            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            Facebook
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:0.15s">
+        <div class="map-frame">
+          <span class="map-pin-icon">&#x1F4CD;</span>
+          <p class="map-address">2300 Dixie Hwy<br>Waterford Township, MI 48329</p>
+          <a href="https://maps.google.com/?q=2300+Dixie+Hwy+Waterford+Township+MI+48329"
+             target="_blank" rel="noopener"
+             class="btn-outline" style="font-size:0.7rem; padding:0.7rem 1.6rem; margin-top:0.5rem; position:relative;">
+            Open in Google Maps &#8594;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container" style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;">
+    <p class="footer-logo">The Hatchery Co. LLC</p>
+    <p class="footer-sub">2300 Dixie Hwy &middot; Waterford Township, MI 48329 &middot; (248) 672-9892</p>
+    <p class="footer-copy">&copy; 2025 The Hatchery Co. LLC &middot; All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll behavior
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
